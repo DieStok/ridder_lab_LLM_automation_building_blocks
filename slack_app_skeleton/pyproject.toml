@@ -1,0 +1,20 @@
+[project]
+name = "slack_app_skeleton"
+version = "0.1.0"
+description = "Minimal Slack Bolt + Socket Mode skeleton for the De Ridder Lab AI automation suite."
+requires-python = ">=3.11"
+dependencies = [
+    "slack-bolt>=1.21.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.scripts]
+slack-app-skeleton = "app:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+# Single-file module; tell hatchling to package app.py as a top-level module.
+include = ["app.py"]
